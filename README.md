@@ -42,6 +42,7 @@ module "subnets" {
 | public_network_acl_id        | ``          | Network ACL ID that will be added to public subnets. If empty, a new ACL will be created            | No       |
 | private_network_acl_id       | ``          | Network ACL ID that will be added to private subnets. If empty, a new ACL will be created           | No       |
 | nat_gateway_enabled          | `true`      | Flag to enable/disable NAT gateways for private subnets                                             | No       |
+| map_public_ip_on_launch      | `false`     | Flag to enable/disable automatic public IP assignment on instance creation in this subnet           | No       |
 
 
 ## Outputs

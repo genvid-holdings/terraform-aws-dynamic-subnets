@@ -20,11 +20,16 @@ resource "aws_subnet" "public" {
   vpc_id            = "${data.aws_vpc.default.id}"
   availability_zone = "${element(var.availability_zones, count.index)}"
   cidr_block        = "${cidrsubnet(signum(length(var.cidr_block)) == 1 ? var.cidr_block : data.aws_vpc.default.cidr_block, ceil(log(length(data.aws_availability_zones.available.names) * 2, 2)), length(data.aws_availability_zones.available.names) + count.index)}"
+  map_public_ip_on_launch = "${var.map_public_ip_on_launch}"
 
   tags = {
     "Name"      = "${module.public_subnet_label.id}${var.delimiter}${replace(element(var.availability_zones, count.index),"-",var.delimiter)}"
     "Stage"     = "${module.public_subnet_label.stage}"
     "Namespace" = "${module.public_subnet_label.namespace}"
+  }
+  
+  lifecycle {
+    ignore_changes = [ "cidr_block" ]
   }
 }
 
