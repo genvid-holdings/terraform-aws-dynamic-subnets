@@ -26,6 +26,7 @@ resource "aws_subnet" "public" {
     "Name"      = "${module.public_subnet_label.id}${var.delimiter}${replace(element(var.availability_zones, count.index),"-",var.delimiter)}"
     "Stage"     = "${module.public_subnet_label.stage}"
     "Namespace" = "${module.public_subnet_label.namespace}"
+    "Tier"      = "public"
   }
   
   lifecycle {

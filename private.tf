@@ -26,6 +26,7 @@ resource "aws_subnet" "private" {
     "Name"      = "${module.private_subnet_label.id}${var.delimiter}${replace(element(var.availability_zones, count.index),"-",var.delimiter)}"
     "Stage"     = "${module.private_subnet_label.stage}"
     "Namespace" = "${module.private_subnet_label.namespace}"
+    "Tier"      = "private"
   }
   lifecycle {
     ignore_changes = [ "cidr_block" ]
